@@ -1,0 +1,14 @@
+# UCC build artifacts
+output/
+*.tar.gz
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Editor / OS
+.DS_Store
+.idea/
+.vscode/
+*.swp
