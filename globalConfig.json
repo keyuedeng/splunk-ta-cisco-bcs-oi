@@ -40,11 +40,59 @@
                         },
                         {
                             "type": "text",
-                            "label": "API key",
-                            "field": "api_key",
-                            "help": "API key",
+                            "label": "Client ID",
+                            "field": "client_id",
+                            "help": "Client ID from your BCS OI app registration.",
                             "required": true,
-                            "encrypted": true
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of Client ID should be between 1 and 200",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "label": "Client Secret",
+                            "field": "client_secret",
+                            "help": "Client Secret from your BCS OI app registration.",
+                            "required": true,
+                            "encrypted": true,
+                            "validators": [
+                                {
+                                    "type": "string",
+                                    "errorMsg": "Length of Client Secret should be between 1 and 200",
+                                    "minLength": 1,
+                                    "maxLength": 200
+                                }
+                            ]
+                        },
+                        {
+                            "type": "singleSelect",
+                            "label": "Region",
+                            "field": "region",
+                            "help": "The region your BCS OI app was registered for.",
+                            "required": true,
+                            "defaultValue": "us",
+                            "options": {
+                                "disableSearch": true,
+                                "autoCompleteFields": [
+                                    {
+                                        "label": "US",
+                                        "value": "us"
+                                    },
+                                    {
+                                        "label": "EMEA",
+                                        "value": "emea"
+                                    },
+                                    {
+                                        "label": "APJ",
+                                        "value": "apj"
+                                    }
+                                ]
+                            }
                         }
                     ],
                     "title": "Accounts"
@@ -176,7 +224,7 @@
     "meta": {
         "name": "TA-cisco-bcs-oi",
         "restRoot": "TA-cisco-bcs-oi",
-        "version": "0.0.1",
+        "version": "0.0.2",
         "displayName": "Cisco BCS Operational Insights",
         "schemaVersion": "0.0.9",
         "supportedThemes": [
